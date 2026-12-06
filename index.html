@@ -212,6 +212,13 @@ footer .social a{background:rgba(255,255,255,.1);color:#fff}
 @media(max-width:1000px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.blocks{grid-template-columns:repeat(2,minmax(0,1fr))}.blk.wide{grid-column:span 2}.loc{grid-template-columns:1fr}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.blocks,.prices{grid-template-columns:1fr}.blk.wide{grid-column:auto}.blk img,.blk .ph0,.blk.wide img{height:220px}.feat{grid-template-columns:1fr}}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.tab{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#000;border:3px solid transparent}
+.tab img{display:block;width:100%;height:auto}
+.tab.now{border-color:var(--sun)}
+.now-tag{display:none;position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--sun);color:#111;font:800 13px "Nunito Sans",sans-serif;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.tab.now .now-tag{display:block}
+@media(max-width:900px){.tabs{grid-template-columns:1fr;max-width:460px;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -262,8 +269,8 @@ footer .social a{background:rgba(255,255,255,.1);color:#fff}
 
 <section class="band" id="valores"><div class="wrap">
   <h2>Valores</h2>
-  <p class="lead">Diárias da temporada 2026/27. A linha em azul é a que vale hoje.</p>
-  <div class="prices" id="prices"></div>
+  <p class="lead">Tabelas de diárias da temporada 2026/27. A tabela marcada é a que vale hoje.</p>
+  <div class="tabs" id="prices"><figure class="tab" data-de="2026-04-01" data-ate="2026-12-15"><span class="now-tag">Valendo agora</span><img src="img/tabela-1-abr-dez.webp" alt="Tabela de valores de 1º de abril a 15 de dezembro de 2026: acampar R$ 60 por pessoa, quarto para 2 pessoas R$ 190, quarto para 4 pessoas R$ 320, kitinet para 4 pessoas R$ 360 a diária. Crianças de 2 a 7 anos pagam meia diária." loading="lazy"></figure><figure class="tab" data-de="2026-12-16" data-ate="2027-01-10"><span class="now-tag">Valendo agora</span><img src="img/tabela-2-dez-jan.webp" alt="Tabela de valores de 16 de dezembro a 10 de janeiro de 2027: acampar R$ 70 por pessoa, quarto para 2 pessoas R$ 230, quarto para 4 pessoas R$ 380, kitinet para 4 pessoas R$ 420 a diária. Crianças de 2 a 7 anos pagam meia diária." loading="lazy"></figure><figure class="tab" data-de="2027-01-11" data-ate="2027-02-04"><span class="now-tag">Valendo agora</span><img src="img/tabela-3-jan-fev.webp" alt="Tabela de valores de 11 de janeiro a 4 de fevereiro de 2027: acampar R$ 65 por pessoa, quarto para 2 pessoas R$ 210, quarto para 4 pessoas R$ 340, kitinet para 4 pessoas R$ 390 a diária. Crianças de 2 a 7 anos pagam meia diária." loading="lazy"></figure></div>
   <p class="lead" style="margin-top:20px"><b>Crianças de 2 a 7 anos pagam meia diária.</b> Carnaval 2027 e pacotes: consulte no WhatsApp.</p>
   <div class="rbanner" style="margin-top:34px" id="reservar">
     <h2>Faça sua reserva agora mesmo!</h2>
@@ -315,12 +322,7 @@ document.getElementById('wacopy').addEventListener('click',async e=>{const b=e.c
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const hoje=new Date().toISOString().slice(0,10);
 const atual=TEMPORADAS.find(t=>hoje>=t.de&&hoje<=t.ate)||TEMPORADAS.find(t=>t.de>hoje);
-const OPC=[
- {t:'Camping / barraca',un:'Diária por pessoa',cols:[['acampar','']],obs:'Lote na sombra com energia. Crianças de 2 a 7 anos pagam meia.'},
- {t:'Trailer / motorhome',un:'Diária por pessoa',cols:[['acampar','']],obs:'Vaga no terreno murado, com energia e Wi-Fi.'},
- {t:'Quartos',un:'Diária do quarto',cols:[['q2','2 pessoas'],['q4','4 pessoas']],obs:'Quartos para 2 ou para 4 pessoas.'},
- {t:'Kitinets',un:'Diária da kitinet',cols:[['kit','']],obs:'Para até 4 pessoas.'}];
-document.getElementById('prices').innerHTML=OPC.map(o=>`<article class="pc"><h3>${o.t}</h3><span class="un">${o.un}</span><table><thead><tr><th>Período</th>${o.cols.map(c=>`<th>${c[1]||'Valor'}</th>`).join('')}</tr></thead><tbody>${TEMPORADAS.map(t=>`<tr class="${t===atual?'now':''}"><td>${t.rot}</td>${o.cols.map(c=>`<td>${brl(t.p[c[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="obs">${o.obs}</p></article>`).join('');
+document.querySelectorAll('.tab').forEach(f=>{if(hoje>=f.dataset.de&&hoje<=f.dataset.ate)f.classList.add('now')});
 const ICON={
  wall:'<path d="M3 20V8l9-4 9 4v12M3 12h18M3 16h18M8 12v4M16 12v4M12 16v4M12 8v4" fill="none" stroke="currentColor" stroke-width="1.8"/>',
  tree:'<path d="M12 22v-6M7 16h10a5 5 0 0 0-1-9.9A5 5 0 0 0 7 6.6 5 5 0 0 0 7 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
